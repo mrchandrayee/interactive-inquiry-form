@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d1727">
+  <title>Interactive Inquiry Form UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="inquiry-card" aria-label="Contact inquiry form">
+      <aside class="intro-panel">
+        <span class="orb orb-top"></span>
+        <span class="orb orb-bottom"></span>
+        <div class="intro-content">
+          <p class="eyebrow">WE'D LOVE TO HEAR FROM YOU</p>
+          <h1>Let's Talk</h1>
+          <p class="intro-copy">Have questions about our services? Fill out the inquiry form and our team will contact you shortly.</p>
+          <ul class="benefits">
+            <li>Quick Response</li>
+            <li>Professional Support</li>
+            <li>Free Consultation</li>
+            <li>24/7 Assistance</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="form-panel">
+        <h2>Inquiry Form</h2>
+        <form id="inquiryForm" novalidate>
+          <div class="input-group">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" name="fullName" type="text" placeholder="Full Name" autocomplete="name" required minlength="2">
+            <small class="field-error" id="nameError"></small>
+          </div>
+          <div class="input-group">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" placeholder="Email Address" autocomplete="email" required>
+            <small class="field-error" id="emailError"></small>
+          </div>
+          <div class="input-group">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel" placeholder="Phone Number" autocomplete="tel" required pattern="[0-9+() .-]{7,}">
+            <small class="field-error" id="phoneError"></small>
+          </div>
+          <div class="input-group">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" placeholder="Subject" required>
+            <small class="field-error" id="subjectError"></small>
+          </div>
+          <div class="input-group message-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message" placeholder="Your Message" required minlength="10"></textarea>
+            <small class="field-error" id="messageError"></small>
+          </div>
+          <button class="submit-button" id="submitButton" type="submit">
+            <span>Submit Inquiry</span><span aria-hidden="true">→</span>
+          </button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+    <p class="page-note">INTERACTIVE CONTACT EXPERIENCE · RESPONSIVE UI</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

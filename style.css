@@ -1,0 +1,120 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: dark;
+  --page: #0d1727;
+  --card: #202b3c;
+  --input: #303b4d;
+  --orange: #ff6a00;
+  --orange-light: #ff9b00;
+  --text: #f5f6f8;
+  --muted: #c3c9d2;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 32px 16px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 48%, #14253c 0%, var(--page) 72%);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page { width: min(100%, 690px); }
+.inquiry-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  min-height: 440px;
+  border-radius: 15px;
+  background: var(--card);
+  box-shadow: 0 22px 55px rgba(0,0,0,.35);
+}
+
+.intro-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  padding: 36px;
+  background: linear-gradient(145deg, #ff7900 0%, #ff6500 52%, #ff9500 100%);
+}
+.intro-content { position: relative; z-index: 1; }
+.eyebrow { margin: 0 0 12px; color: rgba(255,255,255,.72); font-size: 9px; font-weight: 700; letter-spacing: 1.3px; }
+h1 { margin: 0 0 11px; font-size: clamp(27px,4vw,34px); line-height: 1; }
+.intro-copy { max-width: 270px; margin: 0; color: rgba(255,255,255,.88); font-size: 12px; line-height: 1.7; }
+.benefits { display: grid; gap: 9px; margin: 20px 0 0; padding: 0; list-style: none; }
+.benefits li { color: #fff; font-size: 11px; font-weight: 500; }
+.benefits li::before { content: "✓"; margin-right: 7px; font-weight: 800; }
+.orb { position: absolute; width: 155px; height: 155px; border-radius: 50%; background: rgba(255,255,255,.13); }
+.orb-top { top: -83px; right: -50px; }
+.orb-bottom { bottom: -100px; left: -70px; }
+
+.form-panel { min-width: 0; padding: 30px 34px 24px; background: linear-gradient(145deg,#263244,#202b3c); }
+.form-panel h2 { margin: 0 0 18px; font-size: 16px; text-align: center; }
+form { display: grid; gap: 11px; }
+.input-group { display: grid; gap: 5px; }
+.input-group label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.input-group input, .input-group textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid rgba(255,255,255,.045);
+  outline: none;
+  border-radius: 9px;
+  background: rgba(255,255,255,.075);
+  color: #fff;
+  font: 12px Arial, sans-serif;
+  transition: border-color .25s, background .25s, box-shadow .25s;
+}
+.input-group input { height: 40px; }
+.input-group textarea { min-height: 82px; resize: none; line-height: 1.5; }
+.input-group input::placeholder, .input-group textarea::placeholder { color: #aab3c0; opacity: 1; }
+.input-group input:focus, .input-group textarea:focus {
+  border-color: #ff9a32;
+  background: rgba(255,255,255,.1);
+  box-shadow: 0 0 0 3px rgba(255,128,24,.12);
+}
+.input-group .invalid { border-color: #ff7777; }
+.field-error { min-height: 0; color: #ffaaaa; font-size: 10px; }
+.submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: linear-gradient(100deg,#ff6500,#ff9b00);
+  box-shadow: 0 5px 13px rgba(255,112,0,.2);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s, filter .2s, box-shadow .2s;
+}
+.submit-button:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 8px 18px rgba(255,112,0,.3); }
+.submit-button:active { transform: translateY(0); }
+.submit-button:focus-visible { outline: 2px solid #ffd19c; outline-offset: 3px; }
+.form-status { min-height: 14px; margin: 0; color: #9af0bb; font-size: 10px; line-height: 1.4; text-align: center; }
+.page-note { margin: 16px 0 0; color: #68788e; font-size: 9px; letter-spacing: 1.3px; text-align: center; }
+
+@media (max-width: 620px) {
+  body { padding: 22px 12px; }
+  .inquiry-card { grid-template-columns: 1fr; }
+  .intro-panel { min-height: 245px; padding: 28px; }
+  .intro-copy { max-width: 420px; }
+  .benefits { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 16px; }
+  .form-panel { padding: 25px 24px 20px; }
+}
+@media (max-width: 360px) {
+  .intro-panel { padding: 24px 20px; }
+  .form-panel { padding: 22px 17px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
